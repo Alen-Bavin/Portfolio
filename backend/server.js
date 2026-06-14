@@ -13,6 +13,7 @@ const DATA_FILE = path.join(__dirname, 'data', 'portfolio.json');
 app.use(cors());
 app.use(express.json());
 app.use('/assets', express.static(path.join(__dirname, 'public/assets')));
+app.use(express.static(path.join(__dirname, '../frontend/dist')));
 
 // Ensure directories exist
 if (!fs.existsSync(path.join(__dirname, 'data'))) fs.mkdirSync(path.join(__dirname, 'data'), { recursive: true });
@@ -63,7 +64,7 @@ app.put('/api/portfolio', authenticate, (req, res) => {
 
 app.post('/api/upload', authenticate, upload.single('image'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
-  res.json({ imageUrl: `http://localhost:${PORT}/assets/${req.file.filename}` });
+  res.json({ url: `/assets/${req.file.filename}` });
 });
 
 app.post('/api/login', (req, res) => {
@@ -75,4 +76,19 @@ app.post('/api/login', (req, res) => {
   }
 });
 
-app.listen(PORT, () => console.log(`Backend server running on http://localhost:${PORT}`));
+// SPA catch-all — must come AFTER all API routes
+app.get('/{*path}', (req, res) => {
+  const indexPath = path.join(__dirname, '../frontend/dist/index.html');
+  if (fs.existsSync(indexPath)) {
+    res.sendFile(indexPath);
+  } else {
+    res.status(404).send('Frontend not built yet. Run: cd frontend && npm run build');
+  }
+});
+
+const http = require('http');
+const server = http.createServer(app);
+
+server.listen(PORT, () => {
+  console.log(`✅ Server running on http://localhost:${PORT}`);
+});

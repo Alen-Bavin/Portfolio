@@ -17,7 +17,7 @@ export default function FileUploader({ onUploadSuccess, label = "Upload Asset" }
     formData.append('image', file);
 
     try {
-      const res = await fetch('http://localhost:5000/api/upload', {
+      const res = await fetch('/api/upload', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -26,7 +26,7 @@ export default function FileUploader({ onUploadSuccess, label = "Upload Asset" }
       });
       const data = await res.json();
       if (res.ok) {
-        onUploadSuccess(data.imageUrl);
+        onUploadSuccess(data.url);
       } else {
         alert("Upload failed.");
       }

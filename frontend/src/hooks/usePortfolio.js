@@ -9,7 +9,7 @@ export function usePortfolio() {
 
   const fetchData = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/portfolio');
+      const response = await fetch('/api/portfolio');
       if (!response.ok) throw new Error('Failed to fetch data');
       const json = await response.json();
       setData(json);
@@ -24,7 +24,7 @@ export function usePortfolio() {
 
   const saveData = async (newData) => {
     try {
-      const res = await fetch('http://localhost:5000/api/portfolio', {
+      const res = await fetch('/api/portfolio', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

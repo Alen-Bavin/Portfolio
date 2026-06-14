@@ -19,7 +19,7 @@ export default function AdminDashboard() {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://localhost:5000/api/login', {
+      const res = await fetch('/api/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password })
@@ -40,7 +40,7 @@ export default function AdminDashboard() {
 
   const fetchPortfolioData = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/portfolio');
+      const res = await fetch('/api/portfolio');
       const data = await res.json();
       setPortfolioData(JSON.stringify(data, null, 2));
     } catch (err) {
@@ -53,7 +53,7 @@ export default function AdminDashboard() {
     setSaveMessage('');
     try {
       const parsedData = JSON.parse(portfolioData); // Validate JSON
-      const res = await fetch('http://localhost:5000/api/portfolio', {
+      const res = await fetch('/api/portfolio', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -84,7 +84,7 @@ export default function AdminDashboard() {
     formData.append('image', uploadFile);
 
     try {
-      const res = await fetch('http://localhost:5000/api/upload', {
+      const res = await fetch('/api/upload', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -94,7 +94,7 @@ export default function AdminDashboard() {
       const data = await res.json();
       
       if (res.ok) {
-        setUploadMessage(`✅ Success! Image URL: ${data.imageUrl}`);
+        setUploadMessage(`✅ Success! Image URL: ${data.url}`);
       } else {
         setUploadMessage(`❌ Upload failed: ${data.error}`);
       }
@@ -138,7 +138,7 @@ export default function AdminDashboard() {
             <button type="submit" className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl transition-colors shadow-lg shadow-slate-900/20">
               Authenticate
             </button>
-            <p className="text-center text-xs text-slate-400 mt-4">Hint: default passkey is 'admin123'</p>
+            <p className="text-center text-xs text-slate-400 mt-4">Use your configured admin passkey.</p>
           </form>
         </motion.div>
       </div>
