@@ -1,0 +1,133 @@
+{
+  "profile": {
+    "name": "Alen Bavin J.",
+    "title": "Electrical & Electronics Engineer",
+    "summary": "Dedicated and motivated Electrical and Electronics Engineering student with a strong foundation in electrical machines, electronics, and industrial automation. Possess good situation handling skills and a commitment to continuous learning. Eager to contribute effectively in collaborative environments and support innovative engineering solutions.",
+    "email": "alenbavin@gmail.com",
+    "phone": "+91 9597187469",
+    "linkedin": "https://linkedin.com/in/alen-bavin-37689037a",
+    "github": "https://github.com/Alen-Bavin",
+    "image": "http://localhost:5000/assets/1781433676616-WhatsApp-Image-2026-06-14-at-1.51.56-PM.jpeg"
+  },
+  "projects": [
+    {
+      "id": "1",
+      "title": "Wireless ECG Monitoring System",
+      "description": "Designed and developed a wireless ECG monitoring system using NRF24, enabling long-range, low-power transmission of ECG signals. Built a web-based dashboard to display real-time ECG data for remote monitoring and analysis, providing secure online access for continuous patient data visualization.",
+      "tech": [
+        "Arduino UNO",
+        "NRF2401",
+        "AD8232",
+        "Web Dashboard"
+      ],
+      "icon": "Activity"
+    },
+    {
+      "id": "2",
+      "title": "Smart Adaptive CNG Safety System",
+      "description": "Developed a Smart Adaptive CNG Safety System to detect gas leaks and automatically trigger alarms, ventilation, and emergency controls, enhancing industrial safety and rapid hazard response. Integrated real-time monitoring capabilities to ensure continuous system reliability and effective risk management.",
+      "tech": [
+        "ESP32",
+        "DHT11",
+        "NRF2401",
+        "Sensors"
+      ],
+      "icon": "Cpu"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "1",
+      "title": "2nd Prize - Quick Talk",
+      "event": "ELIXIR 2026",
+      "location": "Government College of Engineering, Erode",
+      "icon": "Trophy",
+      "color": "from-amber-400 to-orange-500",
+      "bg": "bg-amber-50",
+      "text": "text-amber-600",
+      "file": "/assets/WhatsApp Image 2026-06-14 at 2.45.48 PM.jpeg"
+    },
+    {
+      "id": "2",
+      "title": "2nd Prize - Project Presentation",
+      "event": "Wireless ECG Monitoring System",
+      "location": "Coimbatore Institute of Technology",
+      "icon": "Medal",
+      "color": "from-purple-500 to-indigo-500",
+      "bg": "bg-purple-50",
+      "text": "text-purple-600",
+      "file": "/assets/WhatsApp Image 2026-06-14 at 2.45.47 PM.jpeg"
+    },
+    {
+      "id": "3",
+      "title": "1st Prize - ELECTROTHON (24hr Hackathon)",
+      "event": "Intra-College Hackathon",
+      "location": "Kongu Engineering College",
+      "icon": "Star",
+      "color": "from-blue-400 to-cyan-500",
+      "bg": "bg-blue-50",
+      "text": "text-blue-600",
+      "file": "/assets/WhatsApp Image 2026-06-14 at 2.45.47 PM (1).jpeg"
+    }
+  ],
+  "experience": {
+    "education": [
+      {
+        "id": "1",
+        "degree": "B.E. Electrical and Electronics Engineering",
+        "institution": "Kongu Engineering College, Erode",
+        "period": "2023 – 2027",
+        "score": "CGPA: 7.90 (till 5th Semester)"
+      },
+      {
+        "id": "2",
+        "degree": "Higher Secondary Education",
+        "institution": "Jaycees Matric. Hr. Sec. School, Erode",
+        "period": "2022 – 2023",
+        "score": "Percentage: 77.6%"
+      }
+    ],
+    "certifications": [
+      {
+        "id": "1",
+        "name": "Autodesk - Electrical CAD",
+        "date": "September 2025",
+        "file": "/assets/WhatsApp Image 2026-06-14 at 2.45.31 PM.jpeg"
+      },
+      {
+        "id": "2",
+        "name": "NPTEL: Industry 4.0 and Industrial IoT",
+        "date": "Jan-Apr 2026",
+        "file": "/assets/NOC26CS38S115450013304357639.pdf"
+      },
+      {
+        "id": "3",
+        "name": "PCB design with KiCad",
+        "date": "May 2026",
+        "file": ""
+      }
+    ],
+    "skills": {
+      "core": [
+        "PLC: Siemens S7-1200",
+        "Ladder Logic",
+        "PCB Design",
+        "Analog Electronics",
+        "Electrical Machines",
+        "HMI"
+      ],
+      "tools": [
+        "Tia Portal (V20)",
+        "KiCad-V10",
+        "AutoCAD Electrical",
+        "MATLAB - Simulink",
+        "WPL-Software"
+      ],
+      "soft": [
+        "Leadership",
+        "Time Management",
+        "Adaptability"
+      ]
+    }
+  }
+}
