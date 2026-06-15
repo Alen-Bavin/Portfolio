@@ -67,10 +67,46 @@ export default function Projects() {
                   <p className="text-xs font-bold text-slate-400 tracking-widest uppercase mb-3 border-b border-slate-100 pb-2">Technical Stack</p>
                   <div className="flex flex-wrap gap-2">
                     {project.tech.map((t, i) => (
-                      <span key={i} className="px-3 py-1 bg-slate-50 text-blue-700 text-sm font-bold font-mono border border-slate-200 rounded-lg shadow-sm">
-                        {t}
+                      <span key={i} className="px-3 py-1 bg-slate-50 text-blue-700 text-sm font-bold font-mono border border-slate-200 rounded-lg shadow-sm flex items-center gap-1.5">
+                        <Editable 
+                          value={t} 
+                          onSave={(newVal) => {
+                            const newTech = [...project.tech];
+                            if (newVal.trim() === '') {
+                              newTech.splice(i, 1);
+                            } else {
+                              newTech[i] = newVal.trim();
+                            }
+                            updateProject(index, 'tech', newTech);
+                          }}
+                          className="bg-transparent border-none p-0 text-blue-700 font-mono text-sm font-bold w-auto"
+                        />
+                        {isAdmin && (
+                          <button 
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              const newTech = project.tech.filter((_, idx) => idx !== i);
+                              updateProject(index, 'tech', newTech);
+                            }}
+                            className="text-red-400 hover:text-red-600 transition-colors cursor-pointer font-bold text-sm ml-0.5"
+                            title="Remove Tech"
+                          >
+                            &times;
+                          </button>
+                        )}
                       </span>
                     ))}
+                    {isAdmin && (
+                      <button 
+                        onClick={() => {
+                          const newTech = [...project.tech, "New Tech"];
+                          updateProject(index, 'tech', newTech);
+                        }}
+                        className="px-3 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 text-sm font-bold font-mono border border-dashed border-blue-300 rounded-lg shadow-sm cursor-pointer transition-colors"
+                      >
+                        + Add Tech
+                      </button>
+                    )}
                   </div>
                 </div>
               </motion.div>

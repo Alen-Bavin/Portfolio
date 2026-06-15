@@ -7,7 +7,7 @@ import FileUploader from '../components/FileUploader';
 import { useAdmin } from '../context/AdminContext';
 
 export default function Experience() {
-  const { data, loading, error, saveData } = usePortfolio();
+  const { data, loading, error, saveData, getAssetUrl } = usePortfolio();
   const { isAdmin } = useAdmin();
 
   if (loading) return <div className="min-h-[80vh] flex items-center justify-center text-slate-500 font-mono">LOADING_DATABANKS...</div>;
@@ -112,7 +112,7 @@ export default function Experience() {
                   </div>
                   
                   {cert.file && (
-                    <a href={cert.file} target="_blank" rel="noreferrer" className="mt-4 flex items-center gap-2 text-blue-600 font-bold text-sm hover:text-blue-800 transition-colors bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-lg justify-center border border-blue-200">
+                    <a href={getAssetUrl(cert.file)} target="_blank" rel="noreferrer" className="mt-4 flex items-center gap-2 text-blue-600 font-bold text-sm hover:text-blue-800 transition-colors bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-lg justify-center border border-blue-200">
                       View Document 
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                     </a>

@@ -7,7 +7,7 @@ import FileUploader from '../components/FileUploader';
 import { useAdmin } from '../context/AdminContext';
 
 export default function Home() {
-  const { data, loading, error, saveData } = usePortfolio();
+  const { data, loading, error, saveData, getAssetUrl } = usePortfolio();
   const { isAdmin } = useAdmin();
 
   if (loading) return <div className="min-h-[80vh] flex items-center justify-center text-slate-500 font-mono">INITIALIZING_SYSTEM...</div>;
@@ -79,7 +79,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-white/80 backdrop-blur-md p-3 rounded-3xl shadow-2xl overflow-hidden group border border-white">
             <div className="w-full h-full bg-slate-200 rounded-2xl overflow-hidden relative border border-slate-200">
               <img 
-                src={profile.image.startsWith('http') ? profile.image : profile.image} 
+                src={getAssetUrl(profile.image)} 
                 alt={profile.name} 
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />

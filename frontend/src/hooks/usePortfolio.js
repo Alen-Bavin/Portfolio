@@ -1,6 +1,15 @@
 import { useState, useEffect } from 'react';
 import { useAdmin } from '../context/AdminContext';
 
+export const getAssetUrl = (path) => {
+  if (!path) return '';
+  if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:')) {
+    return path;
+  }
+  const backendUrl = import.meta.env.DEV ? 'http://localhost:5000' : '';
+  return `${backendUrl}${path}`;
+};
+
 export function usePortfolio() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -46,5 +55,5 @@ export function usePortfolio() {
     fetchData();
   }, []);
 
-  return { data, loading, error, refetch: fetchData, saveData };
+  return { data, loading, error, refetch: fetchData, saveData, getAssetUrl };
 }
