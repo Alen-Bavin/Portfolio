@@ -57,7 +57,7 @@ export default function Achievements() {
                     <IconComponent className="text-blue-600 w-8 h-8" />
                   </div>
 
-                  <div className={`w-full md:w-1/2 ${isEven ? 'md:pl-16 md:text-left' : 'md:pr-16 md:text-right'}`}>
+                  <div className={`w-full pl-12 md:pl-0 md:w-1/2 ${isEven ? 'md:pl-16 md:text-left' : 'md:pr-16 md:text-right'}`}>
                     <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-lg hover:shadow-xl hover:border-yellow-400 transition-all group">
                       <div className="inline-block px-3 py-1 bg-blue-50 text-blue-700 font-mono text-sm font-bold mb-4 border border-blue-100 rounded-md">
                         <Editable value={item.event} onSave={v => updateAchievement(index, 'event', v)} />
